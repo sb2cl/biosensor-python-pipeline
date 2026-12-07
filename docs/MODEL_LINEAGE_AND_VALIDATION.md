@@ -1,5 +1,7 @@
 # Model lineage and numerical-validation boundaries
 
+> Nota de archivo v0.2.0: los Excel originales y calibraciones están publicados en https://doi.org/10.5281/zenodo.24950282; el código de análisis congelado del artículo está en https://doi.org/10.5281/zenodo.24942535. Notebook 01 sigue siendo una demostración sintética.
+
 ## Why there are three separate Python models
 
 The project contains **three scientifically distinct pieces of code** that must
@@ -139,7 +141,7 @@ scenarios. Total **26** comparisons:
 SciPy Hill fitting is not identical to `lsqcurvefit`; the full 20,000-draw
 posterior is **not** replayed here. We can now simulate model predictions
 from the frozen samples using Python, but **new inference** with PyBADS/PyVBMC
-is a *separate* future project and must not replace the JBE fit silently.
+is a *separate* future project and must not replace the Scientific Reports fit silently.
 
 ### Private reproduction command
 

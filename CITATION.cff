@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+message: "Cite the version-specific Zenodo DOI for this Python companion software after release. For the article's quantitative findings, cite the frozen code and data archives separately."
+type: software
+title: "BioSensor Python Pipeline: companion notebooks and FdeR mechanistic model ports"
+version: 0.2.0
+abstract: "Python companion software with synthetic Excel extraction demonstrations, mechanistic FdeR model ports, numerical validation against frozen MATLAB output, and research notebooks. The archived original model inference is not refitted."
+authors:
+  - given-names: "Andrés"
+    family-names: "Arboleda-García"
+    orcid: "https://orcid.org/0000-0001-9647-9949"
+    affiliation: "Universitat Politècnica de València"
+  - given-names: "Yadira"
+    family-names: "Boada"
+    orcid: "https://orcid.org/0000-0001-5677-2702"
+    affiliation: "Universitat Politècnica de València"
+  - given-names: "Jesús"
+    family-names: "Picó"
+    orcid: "https://orcid.org/0000-0003-4144-3521"
+    affiliation: "Universitat Politècnica de València"
+  - given-names: "Alejandro"
+    family-names: "Vignoni"
+    orcid: "https://orcid.org/0000-0001-9977-7132"
+    affiliation: "Universitat Politècnica de València"
+repository-code: "https://github.com/sb2cl/biosensor-python-pipeline"
+url: "https://github.com/sb2cl/biosensor-python-pipeline"
+license: MIT
+keywords:
+  - synthetic biology
+  - transcriptional biosensors
+  - FdeR
+  - MATLAB
+  - Python
+  - numerical validation
+  - mechanistic modelling
+  - reproducible research

@@ -1,5 +1,7 @@
 # Python FdeR models — technical checkpoint (31 Oct 2026)
 
+> Documento histórico del 31/10/2026. Posteriormente se recuperaron los Excel, calibraciones y resultados originales, archivados en https://doi.org/10.5281/zenodo.24950282 y https://doi.org/10.5281/zenodo.24942535. El notebook 01 no está validado contra Excel instrumental.
+
 **Context:** Port of MATLAB into browser-executable research notebooks without re-estimating the frozen JBE posterior.
 
 ## Verified today

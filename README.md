@@ -1,4 +1,4 @@
-# BioSensor Python Pipeline — v0.2 model notebooks
+# BioSensor Python Pipeline — v0.2.0
 
 **Open-source research tools for SB2CL / ai2 / UPV — MIT.**
 
@@ -6,8 +6,7 @@ This repository removes MATLAB as a bottleneck for calibrated Excel extraction,
 BioSensor Feature Studio interchange, frozen posterior/PPC plotting, and
 mechanistic FdeR **forward simulation**. It follows the pedagogical structure
 of the lab's `Simulation_Gene_Expression_pyLab.ipynb` and rigorously separates
-**three different mechanistic model lineages**. It neither fits new posterior
-parameters nor replaces the archived JBE inference.
+**three different mechanistic model lineages**. It does not refit the frozen 11-parameter VBMC posterior or replace the archived *Scientific Reports* inference. Its optional minimal-model reference fit is a distinct exploratory analysis.
 
 ## Three notebook pathways
 
@@ -39,9 +38,7 @@ had a maximum relative discrepancy **6.68×10⁻⁶**. The two archived
 log-posteriors differed at most **4.96×10⁻⁴**. No refit was performed.
 
 That is strong forward-model numerical agreement, not bitwise identity nor a
-new posterior. Actual private MAT and all archived experimental data must
-stay outside the public repo. The shipped synthetic demonstration is not
-experimental data.
+new posterior. Original MAT and experimental files are separately archived in the research dataset linked below; they are not bundled into this Python repository. The synthetic demonstration is not experimental data.
 
 ## Run without MATLAB
 
@@ -80,7 +77,7 @@ fabricated experimental conditions.
 ## Cloud options
 
 **GitHub Codespaces (preferred)**: GitHub repository -> **Code -> Codespaces ->
-Create codespace**, then open the three notebooks. The `.devcontainer`
+Create codespace**, then open the five notebooks. The `.devcontainer`
 installs requirements. Codespaces can be used with a private repo.
 
 **MyBinder (public demo only)**: after publishing the public repo, open
@@ -97,28 +94,46 @@ Codespaces (interactive remote Python environment).
 
 ## Experimental Excel and Feature Studio
 
-The user-provided Excel source is still required for true parsing/calibration
-validation. `01_excel_to_feature_studio.ipynb` and `scripts.extract_excel`
-consume **already calibrated MEFL/cell** time courses from a synthetic Excel
-workbook and create Feature Studio-compatible normalized CSV. They do not
-apply a raw Cytation calibration or alter historically recorded doses. The
-frozen FdeR mean window `[72:108]` (MATLAB indices) and pLux 360–480 min
-window are different; see [migration gates](MIGRATION_GATES.md).
+The notebook `01_excel_to_feature_studio.ipynb` and `scripts.extract_excel`
+accept **already calibrated** tabular time courses. The public notebook is
+**synthetic**, not a raw Cytation reader or calibration pipeline. Original
+Experiment7 (Exp1), Experiment9 (Exp2), Experiment8 (Exp3), calibration files
+and frozen MATLAB observations are in the [research dataset](https://doi.org/10.5281/zenodo.24950282).
+These are not imported automatically by notebook 01.
 
-Feature extraction/bootstrapping is already supplied by the separate
-[BioSensor Feature Studio](https://sb2cl.github.io/biosensor-feature-studio/).
-We intentionally do not fork that implementation in this repository.
+**Units:** historical MATLAB `MEFLcell` corresponds to **MEFL per equivalent
+particle (MEFL/Part)** in the article. The Python synthetic example labels
+its calibrated input `MEFL/cell`. This legacy schema label must not be used
+to claim raw experimental MEFL/Part conversion. In particular notebook 01
+does not execute the archived `Calibrate_MEFL_GFPmut3b.m` function.
+
+For exact paper analyses and figures, use the
+[frozen article reproducibility code](https://doi.org/10.5281/zenodo.24942535) and the dataset. FdeR uses
+MATLAB indices 72:108 inclusive and pLux uses its separate 360–480 min
+OD-derived window. Feature extraction and bootstrapping remain available
+through the separately archived [BioSensor Feature Studio](https://doi.org/10.5281/zenodo.23461067).
 
 ## Open-science and provenance
 
-The code is MIT-licensed; copyright (c) 2026 Universitat Politècnica de
-València. The real `.mat`, `.xlsx`, experimental growth and unpublished
-posterior outputs are not part of this source bundle. The current
-[BioSensor Feature Studio software DOI](https://doi.org/10.5281/zenodo.23461067)
-archives that **other tool**, not this Python-model repository. The new repo
-has **no DOI or GitHub release yet**.
+The software is MIT-licensed, © 2026 Universitat Politècnica de València.
+This Python repo includes synthetic examples only, not the original MAT,
+Excel, calibration data or frozen VBMC samples.
 
-Detailed limitations and validation: [docs/MODEL_LINEAGE_AND_VALIDATION.md](docs/MODEL_LINEAGE_AND_VALIDATION.md).
+The following are distinct archival resources:
+
+- [Scientific Reports frozen code v1.0.0](https://doi.org/10.5281/zenodo.24942535): primary article analyses.
+- [Experimental and numerical dataset v1.0.0](https://doi.org/10.5281/zenodo.24950282): original workbooks,
+  calibration and frozen numerical outputs.
+- [BioSensor Feature Studio v1.0.0](https://doi.org/10.5281/zenodo.23461067): independent feature-analysis tool.
+- **This Python companion v0.2.0**: independently validated five-state
+  forward port and separate illustrative models, with its own Zenodo DOI
+  pending the tagged release.
+
+The numerical parity of the initial seed and frozen posterior median is
+reported in [model lineage](docs/MODEL_LINEAGE_AND_VALIDATION.md).
+This does not constitute a new posterior or new experimental validation.
+Cite the original analysis code and dataset when discussing the paper's
+quantitative results.
 
 ### Optional: fit only the reference biosensor (NEW model analysis)
 

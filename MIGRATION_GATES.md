@@ -1,10 +1,15 @@
-# Scientific migration gates (JBE FdeR; no new model or refit)
+# Scientific migration gates (Scientific Reports FdeR; no new model or refit)
 
-## Gate A — Current v0.1: exported pre-calibrated timecourses
+## Gate A — Synthetic Excel demonstrator (introduced in v0.1)
 
-- Verified: synthetic Excel reading, explicit well/column/dose mapping, FdeR MATLAB row-index window, pLux time window, exported replicates and provenance JSON.
-- **Not yet verified**: archived actual Cytation Excel formatting, instrument calibration to MEFL/cell, experimental batch assignments, dose correction log. The actual source Excel is absent.
-- Feature fitting must remain in **BioSensor Feature Studio v1.0.0** until parity established; do not accidentally use the much older `biosensorStats2_smoothed.m` as final Python method.
+- Synthetic Excel reading and configured well/dose maps are demonstrated.
+- The original raw workbooks and calibration data have now been released
+  at https://doi.org/10.5281/zenodo.24950282, but the Python notebook 01 **does not** interpret them or
+  perform the original MATLAB calibration.
+- MATLAB legacy `MEFLcell` denotes MEFL/Part while synthetic Python
+  `MEFL/cell` is a pre-calibrated input-schema label. These are not
+  interchangeable without separately validated calibration.
+- Keep original feature fitting in BioSensor Feature Studio.
 
 ## Gate B — Frozen posterior, for figures immediately
 
@@ -35,7 +40,7 @@ Original implementation: `logPosterior_primary_batchaware_meanwindow.m > local_m
 - `PyBADS`: point optimum / warm start; do not call it a full posterior.
 - `PyVBMC`: re-estimate an approximate **new** posterior. The archived MATLAB VBMC `vp` is not a Python PyVBMC posterior object; do not claim that it transfers in place. Physical draws `Xs` and forward predictions do transfer.
 - Require several independent seeds, runtime and stability assessment, bounds, ELBO/uncertainty, posterior correlation, held-out PPC, and reporting differences from the 2026 MATLAB fit.
-- Do not silently replace the original frozen model in JBE.
+- Do not silently replace the original frozen model in Scientific Reports.
 
 ## Gate C updated — 2026-10-31: frozen 11D forward port PASSED at two archived points
 
@@ -56,4 +61,4 @@ Original implementation: `logPosterior_primary_batchaware_meanwindow.m > local_m
 
 - Physical-coordinate bounds, matrix-Cholesky transpose from MATLAB v7.3 storage, experimental blocks and Jacobian are ported.
 - Recorded absolute logp discrepancies < 0.00050 for original seed and median.
-- No inference with PyBADS/PyVBMC has been attempted; do not use a new posterior for the frozen JBE paper.
+- No inference with PyBADS/PyVBMC has been attempted; do not use a new posterior for the frozen Scientific Reports paper.

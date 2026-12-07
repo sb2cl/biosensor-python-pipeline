@@ -1,4 +1,6 @@
-# Publicar el pipeline Python en GitHub y ejecutarlo desde el navegador
+# Publicar y ejecutar BioSensor Python Pipeline
+
+> Actualizado para la release **v0.2.0** en diciembre de 2026. El repositorio ya existe. Los pasos de creación inicial son históricos. Ver [notas de release](docs/RELEASE_v0.2.0.md). Los datos reales están en https://doi.org/10.5281/zenodo.24950282.
 
 ## 1. Repositorio de código: público, pero solo con datos sintéticos
 
@@ -34,11 +36,13 @@ Con el repositorio publicado y `requirements.txt`, abre:
 
 MyBinder es gratuito pero **efímero**, con limitaciones de memoria y tiempo, y no es la plataforma apropiada para una inferencia PyVBMC prolongada. Su repositorio debe estar accesible a Binder.
 
-## 4. Primer Excel experimental REAL
+## 4. Excel y calibraciones originales recuperados
 
-Actualmente no hay `.xlsx` originales en `scripts_final.zip`. Para automatizar la lectura real, necesitaré al menos uno de estos archivos o su estructura de hojas, pozos y calibración. Mientras tanto, el ejemplo de la carpeta `examples/` es exclusivamente sintético y el código hace cumplir un mapa de columnas/dosis explícito.
-
-**FdeR:** ventana de observación en **índices MATLAB [72:108]**, inclusivos, sobre series ya procesadas y alineadas. **pLux:** ventana `time_OD` 360-480 minutos. No intercambiarlas.
+Los tres archivos Excel originales, mapas, coeficientes de calibración y
+resultados congelados están en https://doi.org/10.5281/zenodo.24950282. El notebook 01 continúa siendo
+**sintético**; no ejecuta la transformación Cytation → MATLAB → MEFL/Part.
+Para las figuras del artículo utilizar el código congelado publicado en
+https://doi.org/10.5281/zenodo.24942535.
 
 ## 5. Figuras congeladas y modelo
 
