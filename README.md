@@ -125,9 +125,8 @@ The following are distinct archival resources:
 - [Experimental and numerical dataset v1.0.0](https://doi.org/10.5281/zenodo.24950282): original workbooks,
   calibration and frozen numerical outputs.
 - [BioSensor Feature Studio v1.0.0](https://doi.org/10.5281/zenodo.23461067): independent feature-analysis tool.
-- **This Python companion v0.2.0**: independently validated five-state
-  forward port and separate illustrative models, with its own Zenodo DOI
-  pending the tagged release.
+- [**This Python companion v0.2.0**](https://doi.org/10.5281/zenodo.24952823): independently validated five-state
+  forward port and separate illustrative models.
 
 The numerical parity of the initial seed and frozen posterior median is
 reported in [model lineage](docs/MODEL_LINEAGE_AND_VALIDATION.md).
