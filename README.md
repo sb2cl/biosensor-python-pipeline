@@ -1,5 +1,5 @@
 # BioSensor Python Pipeline — v0.2.0
-
+[![DOI](https://zenodo.org/badge/github/1441129511.svg)](https://doi.org/10.5281/zenodo.24952822)
 **Open-source research tools for SB2CL / ai2 / UPV — MIT.**
 
 This repository removes MATLAB as a bottleneck for calibrated Excel extraction,
